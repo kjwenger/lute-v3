@@ -80,7 +80,7 @@
 }
 
 #play-btn {
-  background-image: url("/static/icn/play.svg");
+  background-image: url("../icn/play.svg");
   height: var(--button-size-big);
   width: var(--button-size-big);
   display: block;
@@ -108,25 +108,25 @@
 }
 
 #skip-back-btn {
-  background-image: url("/static/icn/skip-back.svg");
+  background-image: url("../icn/skip-back.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 }
 
 #rewind-btn {
-  background-image: url("/static/icn/rewind.svg");
+  background-image: url("../icn/rewind.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 }
 
 #ff-btn {
-  background-image: url("/static/icn/ff.svg");
+  background-image: url("../icn/ff.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 }
 
 #bkm-save-btn {
-  background-image: url("/static/icn/bookmark-off.svg");
+  background-image: url("../icn/bookmark-off.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 
@@ -136,19 +136,19 @@
 }
 
 #bkm-prev-btn {
-  background-image: url("/static/icn/prev.svg");
+  background-image: url("../icn/prev.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 }
 
 #bkm-next-btn {
-  background-image: url("/static/icn/next.svg");
+  background-image: url("../icn/next.svg");
   height: var(--button-size-small);
   width: var(--button-size-small);
 }
 
 #pin {
-  /* background-image: url("/static/icn/pin.svg"); */
+  /* background-image: url("../icn/pin.svg"); */
   position: absolute;
   left: 0.6rem;
   top: 0.6rem;
@@ -274,7 +274,7 @@
 .volume::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  background-image: url("/static/icn/volume.svg");
+  background-image: url("../icn/volume.svg");
   border: 2px solid #89c2f9;
   background-size: 80%;
   border-radius: 5px;
@@ -292,7 +292,7 @@
   -webkit-appearance: none;
   width: 16px;
   height: 16px;
-  background-image: url("/static/icn/volume.svg");
+  background-image: url("../icn/volume.svg");
   border: 2px solid #89c2f9;
   background-size: 80%;
   border-radius: 5px;
