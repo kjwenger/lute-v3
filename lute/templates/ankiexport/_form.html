@@ -136,7 +136,7 @@
       return;
     if (!window.confirm("Delete export?"))
       return;
-    window.location = `/ankiexport/spec/delete/${spec_id}`;
+    window.location = `{{ request.script_root }}/ankiexport/spec/delete/${spec_id}`;
   }
 
   // Prevent Return from submitting the form.

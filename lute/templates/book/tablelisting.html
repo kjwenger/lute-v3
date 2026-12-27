@@ -148,7 +148,7 @@
 
     dropdown.on('change', function() {
       const langid = $(this).val();
-      $.post(`/settings/set/current_language_id/${langid}`);
+      $.post(`{{ request.script_root }}/settings/set/current_language_id/${langid}`);
       $('#booktable').DataTable().draw();
     });
   };
@@ -181,7 +181,7 @@
 
   function do_action_post(action, bookid) {
     let f = $('#actionposter');
-    f.attr('action', `/book/${action}/${bookid}`);
+    f.attr('action', `{{ request.script_root }}/book/${action}/${bookid}`);
     f.submit();
   }
 
@@ -208,7 +208,7 @@
 
   function edit_book(el) {
     const bookid = $(el).data('bkid');
-    document.location = `/book/edit/${bookid}`;
+    document.location = `{{ request.script_root }}/book/edit/${bookid}`;
   }
 
   function confirm_delete(el) {

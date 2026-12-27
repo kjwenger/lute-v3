@@ -103,7 +103,7 @@ class SentenceLookupButton extends GeneralLookupButton {
       // multi-word terms are actually created and saved.  e.g., I can
       // highlight the text "a big thing" and see if that phrase has
       // been used in anything I've read already.
-      iframe.setAttribute("src", `/term/sentences/${LookupButton.LANG_ID}/${t}`);
+      iframe.setAttribute("src", `${window.LUTE_URL_PREFIX}/term/sentences/${LookupButton.LANG_ID}/${t}`);
     };
 
     super("sentences-btn", "Sentences", "See term usage", "dict-sentences-btn", handler);
@@ -138,7 +138,7 @@ class ImageLookupButton extends GeneralLookupButton {
 
       const raw_bing_url = 'https://www.bing.com/images/search?q=[LUTE]&form=HDRSC2&first=1&tsc=ImageHoverTitle';
       const binghash = raw_bing_url.replace('https://www.bing.com/images/search?', '');
-      const url = `/bing/search_page/${LookupButton.LANG_ID}/${encodeURIComponent(use_text)}/${encodeURIComponent(binghash)}`;
+      const url = `${window.LUTE_URL_PREFIX}/bing/search_page/${LookupButton.LANG_ID}/${encodeURIComponent(use_text)}/${encodeURIComponent(binghash)}`;
 
       iframe.setAttribute("src", url);
     };  // end handler
@@ -257,7 +257,7 @@ class DictButton extends LookupButton {
       // TODO handle_image_lookup_separately: don't mix term lookups with image lookups.
       let use_text = text;
       const binghash = dicturl.replace('https://www.bing.com/images/search?', '');
-      url = `/bing/search/${LookupButton.LANG_ID}/${encodeURIComponent(use_text)}/${encodeURIComponent(binghash)}`;
+      url = `${window.LUTE_URL_PREFIX}/bing/search/${LookupButton.LANG_ID}/${encodeURIComponent(use_text)}/${encodeURIComponent(binghash)}`;
     }
 
     this.frame.setAttribute("src", url);

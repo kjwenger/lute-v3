@@ -177,7 +177,7 @@ let _get_tooltip_pos = function() {
 let tooltip_textitem_hover_content = function (el, setContent) {
   elid = parseInt(el.data('wid'));
   $.ajax({
-    url: `/read/termpopup/${elid}`,
+    url: `${window.LUTE_URL_PREFIX}/read/termpopup/${elid}`,
     type: 'get',
     success: function(response) {
       setContent(response);
@@ -196,11 +196,11 @@ function _show_wordframe_url(url) {
 
 function show_term_edit_form(el) {
   const wid = parseInt(el.data('wid'));
-  _show_wordframe_url(`/read/edit_term/${wid}`);
+  _show_wordframe_url(`${window.LUTE_URL_PREFIX}/read/edit_term/${wid}`);
 }
 
 function show_bulk_term_edit_form(count_of_terms) {
-  const url = '/read/term_bulk_edit_form';
+  const url = `${window.LUTE_URL_PREFIX}/read/term_bulk_edit_form`;
 
   const wordFrame = top.frames.wordframe;
 
@@ -224,14 +224,14 @@ function _hide_dictionaries() {
 
 /* Hide word editing form. */
 function _hide_term_edit_form() {
-  $('#wordframeid').attr('src', '/read/empty');
+  $('#wordframeid').attr('src', `${window.LUTE_URL_PREFIX}/read/empty`);
   // NOTE: checking for specific URLs or fragments in the location.href
   // causes security errors in some cases.
   /*
   const hide_me = ['read/edit_term', 'read/term_bulk_edit_form', 'read/termform'];
   const c = top.frames.wordframe.location.href;
   if (hide_me.some(path => c.includes(path))) {
-    $('#wordframeid').attr('src', '/read/empty');
+    $('#wordframeid').attr('src', `${window.LUTE_URL_PREFIX}/read/empty`);
   }
   */
 }
@@ -246,7 +246,7 @@ function show_multiword_term_edit_form(selected) {
   const lid = parseInt(selected.eq(0).data('lang-id'));
   // "/" in the term cause problems with routing, so hack a fix.
   const sendtext = text.replace(/\//g, "LUTESLASH");
-  _show_wordframe_url(`/read/termform/${lid}/${sendtext}`);
+  _show_wordframe_url(`${window.LUTE_URL_PREFIX}/read/termform/${lid}/${sendtext}`);
 }
 
 
@@ -907,7 +907,7 @@ function open_term_list_for_current_page() {
   // use those for the savedState key.
   const bookid = $("#book_id").val();
   const pagenum = $("#page_num").val();
-  const url = `/term/index?bookid=${bookid}&pagenum=${pagenum}&termids=${idlist}`;
+  const url = `${window.LUTE_URL_PREFIX}/term/index?bookid=${bookid}&pagenum=${pagenum}&termids=${idlist}`;
   window.open(url);
 }
 
@@ -983,12 +983,12 @@ function delete_current_page() {
   if (!confirm("Delete current page?"))
     return;
   const d = _page_data()
-  window.location = `/read/delete_page/${d.bookid}/${d.pagenum}`;
+  window.location = `${window.LUTE_URL_PREFIX}/read/delete_page/${d.bookid}/${d.pagenum}`;
 }
 
 function _add_page(position) {
   const d = _page_data()
-  window.location = `/read/new_page/${d.bookid}/${position}/${d.pagenum}`;
+  window.location = `${window.LUTE_URL_PREFIX}/read/new_page/${d.bookid}/${position}/${d.pagenum}`;
 }
 
 function add_page_before() {
@@ -1135,7 +1135,7 @@ function post_bulk_update(updates) {
   let reload_text_div = function() {
     const bookid = $('#book_id').val();
     const pagenum = $('#page_num').val();
-    const url = `/read/refresh_page/${bookid}/${pagenum}`;
+    const url = `${window.LUTE_URL_PREFIX}/read/refresh_page/${bookid}/${pagenum}`;
     const repel = $('#thetext');
     repel.load(url, re_mark_selected_ids);
   };

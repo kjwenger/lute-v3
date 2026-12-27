@@ -151,7 +151,7 @@
         update_type: update_type,
         values: update
       }
-      const url = '/term/ajax_edit_from_index';
+      const url = '{{ request.script_root }}/term/ajax_edit_from_index';
       $.ajax({
         url: url,
         type: 'POST',
@@ -251,7 +251,7 @@
       if (imgsrc) {
         const img = document.createElement('img');
         img.className = 'term-listing-image';
-        img.src = `/userimages/${rowData["LgID"]}/${imgsrc}`;
+        img.src = `{{ request.script_root }}/userimages/${rowData["LgID"]}/${imgsrc}`;
         $(td).append(img);
       }
 

@@ -29,7 +29,7 @@
     const eid = row['id'];
     const ename = row['export_name'];
     const el_id = `export_${eid}`;
-    const url = `/ankiexport/spec/edit/${eid}`;
+    const url = `{{ request.script_root }}/ankiexport/spec/edit/${eid}`;
     const a = `<a id="${el_id}" href="${url}">${ename}</a>`;
     return a;
   };

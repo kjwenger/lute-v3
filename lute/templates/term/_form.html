@@ -205,9 +205,9 @@
       }
 
       const in_reading_frame = ("{{ embedded_in_reading_frame }}" == "True");
-      let url = `/term/editbytext/${langid}/${clickedTagText}`;
+      let url = `{{ request.script_root }}/term/editbytext/${langid}/${clickedTagText}`;
       if (in_reading_frame) {
-        url = `/read/termform/${langid}/${clickedTagText}`;
+        url = `{{ request.script_root }}/read/termform/${langid}/${clickedTagText}`;
       }
 
       // Manually post, tell the reading screen to update, then go to the url.

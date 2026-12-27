@@ -270,7 +270,7 @@
     if (event.data.event === "LuteTermFormPosted") {
       const bookid = $('#book_id').val();
       const pagenum = $('#page_num').val();
-      const url = `/read/refresh_page/${bookid}/${pagenum}`;
+      const url = `{{ request.script_root }}/read/refresh_page/${bookid}/${pagenum}`;
       const marked = $('.kwordmarked');
       let marked_id = "nomatches"
       if (marked.length != 0) {
@@ -346,7 +346,7 @@
   let load_player_source = function() {
     const book_id = $('#book_id').val();
     // console.log('setting source to ' + `/useraudio/stream/${book_id}`);
-    player.src = `/useraudio/stream/${book_id}`;
+    player.src = `{{ request.script_root }}/useraudio/stream/${book_id}`;
 
     t = parseFloat($('#book_audio_current_pos').val());
     player.currentTime = t;
@@ -477,7 +477,7 @@
     let read_action = 'start_reading';
     if ($("#track_page_open").val() == "false")
       read_action = 'refresh_page';
-    const url = `/read/${read_action}/${bookid}/${actualPage}`;
+    const url = `{{ request.script_root }}/read/${read_action}/${bookid}/${actualPage}`;
     // console.log(`go to page ${url}`);
 
     $.get(
@@ -526,7 +526,7 @@
   function edit_current_page() {
     const bookid = $('#book_id').val();
     const pagenum = parseInt($('#page_num').val());
-    location.href = `/read/editpage/${bookid}/${pagenum}`;
+    location.href = `{{ request.script_root }}/read/editpage/${bookid}/${pagenum}`;
   }
 
   // Handle green checkmark in footer.
@@ -556,7 +556,7 @@
     if (!title)
       return;
 
-    fetch(`/bookmarks/add`, {
+    fetch(`{{ request.script_root }}/bookmarks/add`, {
       method: "POST",
       cache: "no-cache",
       credentials: "same-origin",

@@ -78,7 +78,7 @@
 
   function do_action_post(action, termtagid) {
     let f = $('#actionposter');
-    f.attr('action', `/termtag/${action}/${termtagid}`);
+    f.attr('action', `{{ request.script_root }}/termtag/${action}/${termtagid}`);
     f.submit();
   }
 

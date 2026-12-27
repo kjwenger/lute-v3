@@ -71,7 +71,7 @@ function lute_tagify_utils_setup_parent_tagify(
     };
 
     const encoded_value = encodeURIComponent(e_detail_value);
-    const url = `/term/search/${encoded_value}/${language_id ?? -1}`;
+    const url = `${window.LUTE_URL_PREFIX}/term/search/${encoded_value}/${language_id ?? -1}`;
     mytagify.loading(true);
     fetch(url, {signal:controller.signal})
       .then(RES => RES.json())
