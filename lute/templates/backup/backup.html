@@ -28,8 +28,8 @@
   $(document).ready(function() {
     // The route adds a flash message about the new file.
 
-    $.post('/backup/do_backup', { type: '{{ backuptype }}' })
-      .done(function(msg) { window.location = "/"; })
+    $.post('{{ request.script_root }}/backup/do_backup', { type: '{{ backuptype }}' })
+      .done(function(msg) { window.location = "{{ request.script_root }}/"; })
       .fail( function(xhr, textStatus, errorThrown) {
         const p = JSON.parse(xhr.responseText);
         const msg = "BACKUP ERROR: " + p.errmsg;

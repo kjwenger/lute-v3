@@ -153,7 +153,7 @@ def _add_base_routes(app, app_config):
         # Only back up if we have books, otherwise the backup is
         # kicked off when the user empties the demo database.
         if is_production and have_books and should_run_auto_backup:
-            return redirect("/backup/backup", 302)
+            return redirect(request.script_root + "/backup/backup", 302)
 
         warning_msg = bs.backup_warning(bkp_settings)
         backup_show_warning = (
@@ -189,33 +189,33 @@ def _add_base_routes(app, app_config):
         svc = StatsService(db.session)
         for book in books_to_update:
             svc.mark_stale(book)
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     @app.route("/wipe_database")
     def wipe_db():
         demosvc = DemoService(db.session)
         if demosvc.contains_demo_data():
             demosvc.delete_demo_data()
-            msg = """
+            msg = f"""
             The database has been wiped clean.  Have fun! <br /><br />
             <i>(Lute has automatically enabled backups --
-            change your <a href="/settings/index">Settings</a> as needed.)</i>
+            change your <a href="{request.script_root}/settings/index">Settings</a> as needed.)</i>
             """
             flash(msg)
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     @app.route("/remove_demo_flag")
     def remove_demo():
         demosvc = DemoService(db.session)
         if demosvc.contains_demo_data():
             demosvc.remove_flag()
-            msg = """
+            msg = f"""
             Demo mode deactivated. Have fun! <br /><br />
             <i>(Lute has automatically enabled backups --
-            change your <a href="/settings/index">Settings</a> as needed.)</i>
+            change your <a href="{request.script_root}/settings/index">Settings</a> as needed.)</i>
                         """
             flash(msg)
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     @app.route("/version")
     def show_version():

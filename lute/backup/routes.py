@@ -98,4 +98,4 @@ def handle_skip_this_backup():
     "Update last backup date so backup not attempted again."
     service = Service(db.session)
     service.skip_this_backup()
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)

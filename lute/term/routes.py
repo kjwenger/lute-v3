@@ -134,7 +134,7 @@ def bulk_edit_from_index():
         svc.apply_bulk_updates(bud)
     except TermServiceException as ex:
         flash(f"Error: {str(ex)}", "notice")
-    return redirect("/term/index", 302)
+    return redirect(request.script_root + "/term/index", 302)
 
 
 @bp.route("/bulk_edit_from_reading_pane", methods=["POST"])
@@ -146,7 +146,7 @@ def bulk_edit_from_reading_pane():
         svc.apply_bulk_updates(bud)
     except TermServiceException as ex:
         flash(f"Error: {str(ex)}", "notice")
-        return redirect("/read/term_bulk_edit_form", 302)
+        return redirect(request.script_root + "/read/term_bulk_edit_form", 302)
     return render_template("/read/updated.html", term_text=None)
 
 
@@ -286,7 +286,11 @@ def _handle_form(term, repo, redirect_to="/term/index"):
     Handle the form post, redirecting to specified url.
     """
     return handle_term_form(
-        term, repo, db.session, "/term/form.html", redirect(redirect_to, 302)
+        term,
+        repo,
+        db.session,
+        "/term/form.html",
+        redirect(request.script_root + redirect_to, 302),
     )
 
 
@@ -418,4 +422,4 @@ def delete(termid):
     term = repo.load(termid)
     repo.delete(term)
     repo.commit()
-    return redirect("/term/index", 302)
+    return redirect(request.script_root + "/term/index", 302)

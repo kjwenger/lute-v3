@@ -16,7 +16,7 @@ safeguards, so they can only be run against a test_ db.
 
 import os
 from sqlalchemy import text
-from flask import Blueprint, current_app, Response, jsonify, redirect, flash
+from flask import Blueprint, current_app, Response, jsonify, redirect, flash, request
 from lute.models.language import Language
 from lute.models.repositories import UserSettingRepository
 import lute.parse.registry
@@ -40,7 +40,7 @@ def wipe_db():
     "Clean it all."
     lute.db.management.delete_all_data(db.session)
     flash("db wiped")
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/load_demo", methods=["GET"])
@@ -51,7 +51,7 @@ def load_demo():
     demosvc.set_load_demo_flag()
     demosvc.load_demo_data()
     flash("demo loaded")
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/load_demo_languages", methods=["GET"])
@@ -67,7 +67,7 @@ def load_demo_languages():
         d.dicttype = "embeddedhtml"  # Ensure not pop-up
         db.session.add(lang)
     db.session.commit()
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/load_demo_stories", methods=["GET"])
@@ -76,7 +76,7 @@ def load_demo_stories():
     demosvc = DemoService(db.session)
     demosvc.load_demo_stories()
     flash("stories loaded")
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/language_ids", methods=["GET"])
@@ -95,7 +95,7 @@ def delete_all_terms():
     db.session.query(text("DELETE FROM words"))
     db.session.commit()
     flash("terms deleted")
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/sqlresult/<string:sql>", methods=["GET"])
@@ -164,7 +164,7 @@ def disable_backup():
     repo.set_value("backup_enabled", False)
     db.session.commit()
     flash("backup disabled")
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/throw_error/<message>", methods=["GET"])

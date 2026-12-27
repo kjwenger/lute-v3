@@ -3,7 +3,7 @@ Term import.
 """
 
 import os
-from flask import Blueprint, current_app, render_template, flash, redirect
+from flask import Blueprint, current_app, render_template, flash, redirect, request
 from wtforms import BooleanField
 from wtforms.validators import DataRequired
 from flask_wtf import FlaskForm
@@ -49,7 +49,7 @@ def term_import_index():
                     f"Imported {c} terms, updated {u} (skipped {s})",
                     "notice",
                 )
-                return redirect("/term/index", 302)
+                return redirect(request.script_root + "/term/index", 302)
             except BadImportFileError as e:
                 flash(f"Error on import: {str(e)}", "notice")
 

@@ -66,7 +66,7 @@ def _handle_form(spec, form_template_name):
         form.populate_obj(spec)
         db.session.add(spec)
         db.session.commit()
-        return redirect("/ankiexport/index", 302)
+        return redirect(request.script_root + "/ankiexport/index", 302)
 
     return render_template(form_template_name, form=form, spec=spec)
 
@@ -96,7 +96,7 @@ def delete_spec(spec_id):
     db.session.delete(spec)
     db.session.commit()
     flash("Export mapping deleted.")
-    return redirect("/ankiexport/index", 302)
+    return redirect(request.script_root + "/ankiexport/index", 302)
 
 
 @bp.route("/get_card_post_data", methods=["POST"])

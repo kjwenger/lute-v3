@@ -128,7 +128,7 @@ def new():
             form.populate_obj(b)
             svc = BookService()
             book = svc.import_book(b, db.session)
-            return redirect(f"/read/{book.id}/page/1", 302)
+            return redirect(request.script_root + f"/read/{book.id}/page/1", 302)
         except BookImportException as e:
             flash(e.message, "notice")
 
@@ -160,7 +160,7 @@ def edit(bookid):
         svc = BookService()
         svc.import_book(b, db.session)
         flash(f"{b.title} updated.")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     lang_repo = LanguageRepository(db.session)
     lang = lang_repo.find(b.language_id)
@@ -192,7 +192,7 @@ def archive(bookid):
     b.archived = True
     db.session.add(b)
     db.session.commit()
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/unarchive/<int:bookid>", methods=["POST"])
@@ -202,7 +202,7 @@ def unarchive(bookid):
     b.archived = False
     db.session.add(b)
     db.session.commit()
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/delete/<int:bookid>", methods=["POST"])
@@ -211,7 +211,7 @@ def delete(bookid):
     b = _find_book(bookid)
     db.session.delete(b)
     db.session.commit()
-    return redirect("/", 302)
+    return redirect(request.script_root + "/", 302)
 
 
 @bp.route("/table_stats/<int:bookid>", methods=["GET"])

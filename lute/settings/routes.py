@@ -52,7 +52,7 @@ def edit_settings():
         refresh_global_settings(db.session)
 
         flash("Settings updated", "success")
-        return redirect("/")
+        return redirect(request.script_root + "/")
 
     # Load current settings from the database
     for field in form:
@@ -141,7 +141,7 @@ def edit_shortcuts():
         db.session.commit()
         refresh_global_settings(db.session)
         flash("Shortcuts updated", "success")
-        return redirect("/")
+        return redirect(request.script_root + "/")
 
     categorized_settings = _get_categorized_hotkeys()
     return render_template(

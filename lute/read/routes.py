@@ -57,7 +57,7 @@ def read(bookid):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     page_num = 1
     text = book.texts[0]
@@ -76,7 +76,7 @@ def read_page(bookid, pagenum):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     pagenum = book.page_in_range(pagenum)
     return _render_book_page(book, pagenum)
@@ -90,7 +90,7 @@ def peek_page(bookid, pagenum):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     pagenum = book.page_in_range(pagenum)
     return _render_book_page(book, pagenum, track_page_open=False)
@@ -117,7 +117,7 @@ def delete_page(bookid, pagenum):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
 
     if len(book.texts) == 1:
         flash("Cannot delete only page in book.")
@@ -126,7 +126,7 @@ def delete_page(bookid, pagenum):
         db.session.add(book)
         db.session.commit()
 
-    url = f"/read/{bookid}/page/{pagenum}"
+    url = request.script_root + f"/read/{bookid}/page/{pagenum}"
     return redirect(url, 302)
 
 
@@ -151,7 +151,7 @@ def new_page(bookid, position, pagenum):
         db.session.add(book)
         db.session.commit()
 
-        return redirect(f"/read/{book.id}", 302)
+        return redirect(request.script_root + f"/read/{book.id}", 302)
 
     text_dir = "rtl" if book.language.right_to_left else "ltr"
     return render_template(
@@ -178,7 +178,7 @@ def start_reading(bookid, pagenum):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
     service = Service(db.session)
     paragraphs = service.start_reading(book, pagenum)
     return render_template("read/page_content.html", paragraphs=paragraphs)
@@ -190,7 +190,7 @@ def refresh_page(bookid, pagenum):
     book = _find_book(bookid)
     if book is None:
         flash(f"No book matching id {bookid}")
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
     service = Service(db.session)
     paragraphs = service.get_paragraphs(book, pagenum)
     return render_template("read/page_content.html", paragraphs=paragraphs)
@@ -280,14 +280,14 @@ def edit_page(bookid, pagenum):
     book = _find_book(bookid)
     text = book.text_at_page(pagenum)
     if text is None:
-        return redirect("/", 302)
+        return redirect(request.script_root + "/", 302)
     form = TextForm(obj=text)
 
     if form.validate_on_submit():
         form.populate_obj(text)
         db.session.add(text)
         db.session.commit()
-        return redirect(f"/read/{book.id}", 302)
+        return redirect(request.script_root + f"/read/{book.id}", 302)
 
     text_dir = "rtl" if book.language.right_to_left else "ltr"
     return render_template(

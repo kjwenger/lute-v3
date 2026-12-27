@@ -4,7 +4,15 @@
 
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
-from flask import Blueprint, current_app, render_template, redirect, url_for, flash
+from flask import (
+    Blueprint,
+    current_app,
+    render_template,
+    redirect,
+    url_for,
+    flash,
+    request,
+)
 from lute.models.language import Language
 from lute.models.repositories import UserSettingRepository
 from lute.language.service import Service
@@ -103,7 +111,7 @@ def edit(langid):
     form.parser_type.choices = _dropdown_parser_choices()
 
     if _handle_form(language, form):
-        return redirect("/")
+        return redirect(request.script_root + "/")
 
     _add_hidden_dictionary_template_entry(form)
 
@@ -139,7 +147,7 @@ def new(langname):
         repo = UserSettingRepository(db.session)
         repo.set_value("current_language_id", 0)
         db.session.commit()
-        return redirect("/")
+        return redirect(request.script_root + "/")
 
     _add_hidden_dictionary_template_entry(form)
 
@@ -181,4 +189,4 @@ def load_predefined(langname):
     repo.set_value("current_language_id", lang_id)
     db.session.commit()
     flash(f"Loaded {langname} and sample book(s)")
-    return redirect("/")
+    return redirect(request.script_root + "/")
